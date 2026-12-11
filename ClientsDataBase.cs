@@ -13,47 +13,12 @@ namespace WebSocketServer
         static MySqlConnection conDB;
         public static void ConnectDB()
         {
-            string cs = @"server=34.91.48.5;userid=root;password=dataoil97;database=herbydatabase";
+            string cs = @"";
 
             conDB = new MySqlConnection(cs);
             conDB.Open();
             Console.WriteLine($"MySQL version : {conDB.ServerVersion}");
         }
-        //static string DataBasePath = "/Users/rateastefan/Desktop/ServerDataBase.txt";
-        //static string DataBasePath = "ServerDataBase.txt";
-        //public static List<ClientInfo> DataList = new List<ClientInfo>();
-
-        /*
-        public static void LoadData()
-        {
-            string serializedJson = File.ReadAllText(DataBasePath);
-            DataList = JsonConvert.DeserializeObject<List<ClientInfo>>(serializedJson);
-
-            Console.ForegroundColor = ConsoleColor.DarkGreen;
-            Console.WriteLine($"Loaded Clients Data, count : " + DataList.Count);
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static ClientInfo CheckName(string _name)
-        {
-            if (DataList != null) foreach (ClientInfo client in DataList)
-                {
-                    if (client.Name.Equals(_name)) return client;
-                }
-            else DataList = new List<ClientInfo>();
-            return null;
-        }
-        public static ClientInfo AddNewClient(string _name)
-        {
-            Console.ForegroundColor = ConsoleColor.DarkBlue;
-            Console.WriteLine($"New Client !yaaay! NAME:{_name}");
-            Console.ForegroundColor = ConsoleColor.White;
-
-            var aux = new ClientInfo(_name);
-            DataList.Add(aux);
-            SaveData();
-            return aux;
-        }
-        */
         public static async Task UpdateINFO(Client client)
         {
             var cmd = new MySqlCommand($"update clients set data='{JsonConvert.SerializeObject(client.info)}' where username='{client.player.username}';", conDB);
